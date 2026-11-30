@@ -12,15 +12,20 @@ Pulse Minimal is a compact social media backend API built with **Node.js** and *
 
 **Prerequisites:** Docker and Docker Compose installed.
 
-1.  **Start the services:**
+1.  **Create your local config** (dev defaults; change the secrets for anything shared):
+    ```bash
+    cp .env.example .env
+    ```
+
+2.  **Start the services:**
     ```bash
     docker-compose up --build
     ```
     *Wait until you see `[Pulse] Database connection: SUCCESS` in the terminal logs.*
 
-2.  **Verify it's running:**
+3.  **Verify it's running:**
     ```bash
-    curl [http://127.0.0.1:8080/health](http://127.0.0.1:8080/health)
+    curl http://127.0.0.1:8080/health
     # Output: {"status":"ok","database":"connected",...}
     ```
 
@@ -30,7 +35,7 @@ You can run these commands in your terminal to verify the entire system function
 
 **1. Register a User**
 ```bash
-curl -X POST [http://127.0.0.1:8080/api/v1/auth/register](http://127.0.0.1:8080/api/v1/auth/register) \
+curl -X POST http://127.0.0.1:8080/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"name": "Alice", "email": "alice@example.com", "password": "securepassword123"}'
 
@@ -38,14 +43,14 @@ Copy the token from the response for the next steps.
 
 2. Create a Post (with Hashtags) Replace YOUR_TOKEN with the token copied above.
 
-curl -X POST [http://127.0.0.1:8080/api/v1/posts](http://127.0.0.1:8080/api/v1/posts) \
+curl -X POST http://127.0.0.1:8080/api/v1/posts \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"text": "Hello world! Building this with #nodejs and #docker"}'
 
 Expected: Post created with tags ["nodejs", "docker"].
 
-curl -X GET [http://127.0.0.1:8080/api/v1/feed](http://127.0.0.1:8080/api/v1/feed) \
+curl -X GET http://127.0.0.1:8080/api/v1/feed \
   -H "Authorization: Bearer YOUR_TOKEN"
 
 
@@ -59,7 +64,7 @@ POST,/api/v1/follow,Follow a user,Yes
 POST,/api/v1/posts/:id/like,Like a post,Yes
 
 Configuration
-Environment variables are managed in .env (automatically loaded by Docker).
+Environment variables are read from `.env` (copy `.env.example`); Docker Compose loads it automatically.
 
 PORT: API listening port (default: 8080)
 
